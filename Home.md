@@ -32,15 +32,19 @@ Create collection and load tables by connecting mongo instance.
 Transfer nodejs app from dev machine to EC2 server using WinSCP.
 Do not transfer node_modules folder. Keep package.json updated.
 
-From root folder of app run command : npm update package.json
-This will update all node modules .
+From root folder of app run command : 
+
+npm update package.json
+
+This will update all node modules.
 
 From EC2 Dashboard. Select EC2 instance and go to Security Groups.
 Select the instance.
 From inbound traffic tab - Click Edit and Select HTTP type with port 80 default.and create one custom tcp rule with port
 range 3000 (same needs to be specified in nodejs script to start server).
 
-Port forward any request to port 80 to port 3000.
+Port forward any request to port 80 to port 3000
+
 iptables -t nat -A PREROUTING -p tcp --dport 80 -j REDIRECT --to 3000
 
 Now run node server.js and browse through the public DNS url specified in AWS EC2 to connect to app
